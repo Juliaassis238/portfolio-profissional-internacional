@@ -107,36 +107,29 @@
     min-height:100svh;
     padding:0;
     display:flex;
-    align-items:center;
+    align-items:stretch;
     overflow:hidden;
-    isolation:isolate;
-    color:#fff;
-    background:#17231d url('images/portrait.jpeg') center 14% / cover no-repeat;
+    background:#17231d url('images/portrait.jpeg') center 12% / cover no-repeat;
   }
-  .hero::before{
-    content:"";
+  .hero-inner{position:relative;min-height:100svh;}
+  .hero-contact{
     position:absolute;
-    inset:0;
-    z-index:-1;
-    background:linear-gradient(90deg,rgba(8,18,13,.90) 0%,rgba(8,18,13,.70) 42%,rgba(8,18,13,.22) 100%);
+    left:24px;
+    bottom:48px;
+    z-index:2;
   }
-  .hero-inner{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;position:relative;z-index:1;}
-  .hero-text{max-width:680px;padding:120px 0 90px;}
-  .hero-text h1{font-size:clamp(42px,6vw,82px); line-height:1.05; margin:20px 0 24px;color:#fff;}
-  .hero-text h1 em{font-style:italic;font-weight:400;color:#e8c88d;}
-  .hero-text .lead{font-size:18px;color:rgba(255,255,255,.82);max-width:560px;margin-bottom:32px;}
-  .hero-actions{display:flex;gap:16px;}
   .btn{padding:14px 28px; font-size:12px; font-family:var(--mono); text-transform:uppercase; transition:all .3s;}
   .btn-solid{background:var(--green);color:#fff;}
   .btn-line{border:1px solid var(--ink);}
-  .hero .btn-solid{background:#fff;color:var(--green);}
-  .hero .btn-line{border-color:rgba(255,255,255,.8);color:#fff;}
+  .hero-contact .btn-solid{
+    background:#fff;
+    color:var(--green);
+    border:1px solid #fff;
+    box-shadow:0 8px 22px rgba(0,0,0,.22);
+  }
   .hero-portrait{display:none;}
 
-  header:not(.scrolled){color:#fff;}
-  header:not(.scrolled) .brand img{filter:brightness(0) invert(1);}
-  header:not(.scrolled) .nav-cta{border-color:rgba(255,255,255,.82);}
-  header:not(.scrolled) .menu-toggle span{background:#fff;}
+  header:not(.scrolled){opacity:0;pointer-events:none;}
 
   /* ============ ABOUT ============ */
   .about{padding:100px 0;}
@@ -144,6 +137,8 @@
   .about-label{position:sticky;top:120px;align-self:start;}
   .about-copy p{font-size:18px;color:var(--muted);margin-bottom:24px;}
   .about-copy p:first-child{font-family:var(--serif);font-size:24px;color:var(--ink);line-height:1.4;}
+  .about-title{font-family:var(--serif);font-size:clamp(38px,5vw,64px);line-height:1.08;margin:18px 0 28px;color:var(--ink);}
+  .about-title em{font-style:italic;font-weight:400;color:var(--green);}
   .about-copy .signature{margin-top:40px;padding-top:30px;border-top:1px solid var(--line); font-family:var(--serif);font-style:italic;font-size:20px;}
 
   /* ============ SITES ============ */
@@ -302,15 +297,13 @@
   /* ============ RESPONSIVE ============ */
   @media (min-width:1025px){
     .hero{background-position:center 12%;}
-    .hero-text{max-width:620px;}
   }
   @media (max-width:1024px){
     header{padding:16px 20px;}
     .primary-nav{display:none;}
     .menu-toggle{display:flex;}
-    .hero-inner{grid-template-columns:1fr;text-align:center;gap:40px;}
-    .hero-portrait{max-width:400px;margin:0 auto;order:-1;}
-    .hero-actions{justify-content:center;}
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-contact{left:20px;bottom:36px;}
     .about-grid{grid-template-columns:1fr;gap:30px;}
     .about-label{position:static;}
     .price-grid{grid-template-columns:1fr;}
@@ -321,9 +314,7 @@
   }
   @media (max-width:600px){
     .hero{background-position:54% 10%;}
-    .hero-text{padding:130px 0 80px;}
-    .hero-text h1{font-size:clamp(40px,12vw,58px);}
-    .hero-text .lead{font-size:16px;}
+    .hero-contact{left:50%;bottom:28px;transform:translateX(-50%);white-space:nowrap;}
   }
 </style>
 </head>
@@ -360,22 +351,11 @@
 </div>
 
 <main id="top">
-  <section class="hero">
+  <section class="hero" aria-label="Júlia Ágata de Assis presentation cover">
     <div class="wrap">
       <div class="hero-inner">
-        <div class="hero-text reveal">
-          <span class="eyebrow">Web Designer · Website Developer</span>
-          <h1>Premium <em>digital presence.</em></h1>
-          <p class="lead">Professional, modern websites that elevate your brand's authority in the digital world.</p>
-          <div class="hero-actions">
-            <a class="btn btn-solid" href="https://wa.me/5534988086470" target="_blank">Start a project</a>
-            <a class="btn btn-line" href="#websites">Portfolio</a>
-          </div>
-        </div>
-        <div class="hero-portrait reveal">
-          <div class="frame"></div>
-          <div class="img-box"><img decoding="async" fetchpriority="high" src="images/portrait.jpeg" alt="Júlia Ágata de Assis"></div>
-          <div class="tag"><span class="dot"></span>Araxá, Brazil — Remote service worldwide</div>
+        <div class="hero-contact">
+          <a class="btn btn-solid" href="https://wa.me/5534988086470" target="_blank">Contact me</a>
         </div>
       </div>
     </div>
@@ -386,6 +366,8 @@
       <div class="about-grid">
         <div class="about-label reveal"><span class="eyebrow">01 — About</span><h2>My story</h2></div>
         <div class="about-copy reveal">
+          <span class="eyebrow">Web Designer · Website Developer</span>
+          <h2 class="about-title">Premium <em>digital presence.</em></h2>
           <p>I specialize in professional websites that combine sophisticated design with performance.</p>
           <p>My focus is turning visitors into customers through a high-level digital presence.</p>
           <div class="signature">Júlia Ágata de Assis</div>
