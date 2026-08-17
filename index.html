@@ -111,7 +111,7 @@
     overflow:hidden;
     isolation:isolate;
     color:#fff;
-    background:#17231d url('images/portrait.jpeg') center 26% / cover no-repeat;
+    background:#17231d url('images/portrait.jpeg') center 14% / cover no-repeat;
   }
   .hero::before{
     content:"";
@@ -300,6 +300,10 @@
   .reveal.in{opacity:1;transform:translateY(0);}
 
   /* ============ RESPONSIVE ============ */
+  @media (min-width:1025px){
+    .hero{background-position:center 12%;}
+    .hero-text{max-width:620px;}
+  }
   @media (max-width:1024px){
     header{padding:16px 20px;}
     .primary-nav{display:none;}
@@ -313,6 +317,13 @@
     .carousel-track{padding-left:20px;padding-right:20px;}
     .sites .section-head{flex-direction:column;align-items:flex-start;gap:16px;}
     .cert-grid{grid-template-columns:1fr;}
+    .hero{background-position:center 14%;}
+  }
+  @media (max-width:600px){
+    .hero{background-position:54% 10%;}
+    .hero-text{padding:130px 0 80px;}
+    .hero-text h1{font-size:clamp(40px,12vw,58px);}
+    .hero-text .lead{font-size:16px;}
   }
 </style>
 </head>
